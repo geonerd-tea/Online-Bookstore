@@ -70,3 +70,20 @@ button {
 .success { background: #e3f6e8; color: #14532d; }
 
 footer { text-align: center; padding: 20px; color: #5b6777; }
+/* Table extras */
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: bold;
+  padding: 8px 0;
+  color: #1d3557;
+}
+
+tbody th {
+  background: #a8dadc;
+  color: #1d3557;
+}
+
+tbody tr:hover td {
+  background: #dbe4ee;
+}
