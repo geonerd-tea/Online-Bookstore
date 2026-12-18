@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Order | Online Bookstore</title>
+  <title>Order | Book Worm - Online Bookstore</title>
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-  <!-- Navigation bar (same links on every page) -->
   <header>
-    <span class="logo">Online Bookstore</span>
+    <span class="logo">Book Worm</span>
     <nav>
       <a href="../index.html">Home</a>
       <a href="table.html">Catalogue</a>
@@ -19,38 +18,30 @@
   </header>
 
   <main>
-    <h1>Order or ask about a book</h1>
-    <!-- novalidate: our JavaScript shows the error messages instead of the browser -->
+    <h1>Check Book Availability &amp; Order</h1>
+    <p>Fill in your details and search by book title, author, or ISBN.</p>
+
     <form id="orderForm" novalidate>
-      <label for="name">Name</label>
-      <input type="text" id="name" name="name">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name">
 
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com">
 
-      <label for="book">Book</label>
-      <select id="book" name="book">
-        <option value="">Choose a book</option>
-        <option>Pride and Prejudice</option>
-        <option>Frankenstein</option>
-        <option>The Adventures of Sherlock Holmes</option>
-        <option>The Time Machine</option>
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        <option value="All">All Categories</option>
+        <option value="Educational">Educational</option>
+        <option value="Political">Political</option>
+        <option value="Fiction">Fiction</option>
+        <option value="History">History</option>
+        <option value="Science & Technology">Science &amp; Technology</option>
       </select>
-
-      <label for="quantity">Quantity</label>
-      <input type="number" id="quantity" name="quantity" min="1" value="1">
-
-      <label for="message">Message (optional)</label>
-      <textarea id="message" name="message" rows="4"></textarea>
-
-      <button type="submit">Submit order</button>
-
-      <!-- Errors and the confirmation appear here -->
-      <p id="feedback" role="status"></p>
     </form>
   </main>
 
-  <footer>Student web project</footer>
-  <script src="../js/script.js"></script>
+  <footer>&copy; 2026 Book Worm Online Bookstore | EE-109203 Project</footer>
 </body>
 </html>
+   
+     
