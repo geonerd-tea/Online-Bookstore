@@ -1,4 +1,4 @@
-// Complete 15-book inventory (3 per category)
+// Complete 15-book inventory (3 per category) matching pages/table.html
 const books = [
   // Educational (3)
   { title: "Atomic Habits", author: "James Clear", category: "Educational", isbn: "9780735211292", price: "Rs. 2,495" },
@@ -26,22 +26,12 @@ const books = [
   { title: "Life 3.0: Being Human in the Age of AI", author: "Max Tegmark", category: "Science & Technology", isbn: "9781101970317", price: "Rs. 2,195" }
 ];
 
-// Built-in offline cover fallback (prevents broken image icons if offline)
-const offlineCover = "data:image/svg+xml;utf8," + encodeURIComponent(
-  `<svg xmlns="http://w3.org" width="80" height="120" viewBox="0 0 80 120">
-    <rect width="80" height="120" rx="6" fill="#1e293b"/>
-    <rect x="8" y="8" width="64" height="104" rx="3" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
-    <text x="40" y="55" font-family="Arial" font-size="11" fill="#f8fafc" text-anchor="middle" font-weight="bold">BOOK</text>
-    <text x="40" y="72" font-family="Arial" font-size="9" fill="#cbd5e1" text-anchor="middle">COVER</text>
-  </svg>`
-);
-
 const form = document.getElementById("orderForm");
 const feedback = document.getElementById("feedback");
 
 if (form) {
   form.addEventListener("submit", function (event) {
-    event.preventDefault(); // Prevent page reload
+    event.preventDefault();
 
     const name = document.getElementById("name").value.trim();
     const email = document.getElementById("email").value.trim();
@@ -52,30 +42,26 @@ if (form) {
     const quantity = document.getElementById("quantity").value;
     const deliveryInput = document.querySelector('input[name="delivery"]:checked');
 
-    // 1. Validate Name & Email
     if (!name || !email || !email.includes("@")) {
       feedback.style.color = "#b91c1c";
       feedback.textContent = "Please enter your full name and a valid email address.";
       return;
     }
 
-    // 2. Ensure at least one search field is filled
     if (!bookName && !author && !isbn) {
       feedback.style.color = "#b91c1c";
       feedback.textContent = "Please enter a Book Name, Author, or ISBN to check availability.";
       return;
     }
 
-    // 3. Validate Quantity & Delivery
     if (!quantity || Number(quantity) < 1) {
       feedback.style.color = "#b91c1c";
       feedback.textContent = "Please enter a valid quantity of at least 1.";
       return;
     }
 
-    const delivery = deliveryInput ? deliveryInput.value : "Standard Delivery";
+    const delivery = deliveryInput ? deliveryInput.value : "Home Delivery";
 
-    // 4. Search the 15-book catalogue
     const match = books.find(function (b) {
       const catMatch = category === "All" || b.category === category;
       const titleMatch = bookName && b.title.toLowerCase().includes(bookName);
@@ -84,20 +70,11 @@ if (form) {
       return catMatch && (titleMatch || authorMatch || isbnMatch);
     });
 
-    // 5. Display result with cover image
     if (match) {
-      const coverUrl = `https://openlibrary.org{match.isbn}-M.jpg?default=false`;
-
       feedback.style.color = "#15803d";
       feedback.innerHTML =
-        `<div style="display: flex; align-items: center; gap: 15px; margin-top: 10px;">` +
-          `<img src="${coverUrl}" alt="${match.title}" style="width: 80px; border-radius: 4px; border: 1px solid #ccc;" ` +
-          `onerror="this.onerror=null; this.src='${offlineCover}';">` +
-          `<div>` +
-            `<strong>In Stock!</strong> "${match.title}" by ${match.author} (${match.category}) is available at <strong>${match.price}</strong>.<br>` +
-            `Order confirmed for <strong>${name}</strong> (Qty: ${quantity}, ${delivery}). Details sent to ${email}.` +
-          `</div>` +
-        `</div>`;
+        `<strong>In Stock!</strong> "${match.title}" by ${match.author} (${match.category}) is available at <strong>${match.price}</strong>.<br>` +
+        `Order confirmed for <strong>${name}</strong> (Qty: ${quantity}, ${delivery}). Details sent to ${email}.`;
       form.reset();
     } else {
       feedback.style.color = "#b45309";
@@ -107,5 +84,9 @@ if (form) {
     }
   });
 }
+
+ 
+   
+   
 
 
