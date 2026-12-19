@@ -87,3 +87,25 @@ tbody th {
 tbody tr:hover td {
   background: #dbe4ee;
 }
+
+
+/* Form and button extras */
+form {
+  background: white;
+  padding: 20px;
+  border: 1px solid #ccd5df;
+  border-radius: 8px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #457b9d;
+  border-color: #457b9d;
+}
+
+button:hover {
+  background: #457b9d;
+}
+
+button:active {
+  transform: scale(0.98);
+}
