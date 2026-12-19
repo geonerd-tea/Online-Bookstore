@@ -9,6 +9,7 @@ A multi-page responsive website for an online bookstore built using HTML, CSS, a
 
 
  
-## Live Website URL
-- Coming soon (will be updated upon GitHub Pages deployment)
+## Our Site
+https://geonerd-tea.github.io/Online-Bookstore/
+
 
